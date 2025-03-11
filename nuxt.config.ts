@@ -36,8 +36,8 @@ export default defineNuxtConfig({
   },
   colorMode: {
     classSuffix: '',
-    preference: 'dark',
-    fallback: 'dark',
+    preference: 'night',
+    fallback: 'night',
     dataValue:'theme'
       
   },

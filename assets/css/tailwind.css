@@ -1,6 +1,6 @@
 @import "tailwindcss";
 @plugin "daisyui" {
-  themes: light, dark --default, cupcake,corporate;
+  themes: light, dark , night,corporate;
 }
 
 @theme {

@@ -20,7 +20,7 @@
         <Icon name="octicon:mark-github-24" woclass="icon" />
         Login with Github
         </button>
-      <p class="text-center my-1.5 text-xs md:text-sm lg:text-md ">Already a user? <NuxtLink to="/signup" class="link link-info">Login</NuxtLink></p>
+      <p class="text-center my-1.5 text-xs md:text-sm lg:text-md ">Already a user? <NuxtLink to="/login" class="link link-info">Login</NuxtLink></p>
     </fieldset>
   </div>
 </template>

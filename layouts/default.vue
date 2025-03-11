@@ -13,7 +13,7 @@
         </label>
         <!--Dark/Light mode toggle btn-->
         <label class="swap swap-rotate btn btn-square btn-xs sm:btn-sm md:btn-md lg:btn-lg xl:btn-xl">
-          <input type="checkbox" v-model="isChecked" @click="$colorMode.preference = !isChecked ? 'dark' : 'corporate'"/>
+          <input type="checkbox" v-model="isChecked" @click="$colorMode.preference = !isChecked ? 'night' : 'corporate'"/>
           <!-- sun icon -->
           <SvgSun class=" w-full"/>
           <!-- moon icon -->
@@ -31,7 +31,7 @@ import { ref, provide } from "vue";
 import { gsap } from 'gsap';
 import { openUrl } from '~/assets/src/utils';
 const colorMode = useColorMode();
-const isChecked = ref(colorMode.preference == 'dark'? true : false);
+const isChecked = ref(colorMode.preference == 'night'? true : false);
 const navbar = ref(null);
 provide('navBarHeight', navbar);
 </script>
