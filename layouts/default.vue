@@ -9,15 +9,15 @@
         <label class="z-10 btn btn-square btn-xs sm:btn-sm md:btn-md lg:btn-lg xl:btn-xl"> 
           <input type="button" @click="openUrl('https://github.com/eitaar/')"/>
           <!-- github icon -->
-          <SvgGithub class="absolute h-10 w-10 fill-current"/>
+          <SvgGithub class=" absolute h-10 w-10 fill-current"/>
         </label>
         <!--Dark/Light mode toggle btn-->
         <label class="swap swap-rotate btn btn-square btn-xs sm:btn-sm md:btn-md lg:btn-lg xl:btn-xl">
-          <input type="checkbox" v-model="isChecked" @click="$colorMode.preference = !isChecked ? 'dark' : 'light'"/>
+          <input type="checkbox" v-model="isChecked" @click="$colorMode.preference = !isChecked ? 'dark' : 'cupcake'"/>
           <!-- sun icon -->
-          <SvgSun class="absolute w-full"/>
+          <SvgSun class=" w-full"/>
           <!-- moon icon -->
-          <SvgMoon class="absolute w-full"/>
+          <SvgMoon class=" w-full"/>
         </label>
       </div>
     </div>
