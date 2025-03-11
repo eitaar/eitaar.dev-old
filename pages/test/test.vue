@@ -34,5 +34,5 @@
 
 <script setup>
 import { ref, watch } from 'vue';
-const themes = ref(['light', 'dark']);
+const themes = ref(['light', 'dark','cupcake']);
 </script>

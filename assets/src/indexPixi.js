@@ -1,9 +1,9 @@
 //import libraries
-import { Application, Text } from 'pixi.js';
+import { Application, Text,Graphics,Texture,Point } from 'pixi.js';
 import { GlitchFilter } from 'pixi-filters';
 import { inject,ref,render,watch } from 'vue';
 import { loadFonts,randInt } from './utils';
-import { useWindowSize, useEventListener } from '@vueuse/core';
+import { useWindowSize, useEventListener, set } from '@vueuse/core';
 
 //initialize the variables
 const { width, height } = useWindowSize();
@@ -17,7 +17,6 @@ export async function CreatePixi () {
   //initialize the variables
   colorMode = useColorMode();
   navBarHeight = ref(inject('navBarHeight')); //get the navbar height
-
 
   await pixiCanvasInit();
   const title = await CreateTitleText();
@@ -45,7 +44,8 @@ async function CreateTitleText(){
       fontFamily: 'Libre Baskerville', 
       fontSize: `${((width.value > height.value ? height.value : width.value) / 100) * 10}px`, //Wtf is this 
       fontWeight: 'bold', 
-      fill: `${colorMode.preference == 'dark' ? '#a6adbb' : '#1f2937'}`  
+      fill: `${colorMode.preference == 'dark' ? '#a6adbb' : '#1f2937'}`,
+      letterSpacing: -5
     } 
   });
   title.resolution = 2; //this somehow makes text not blurry

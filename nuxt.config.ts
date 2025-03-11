@@ -1,9 +1,10 @@
+import tailwindcss from "@tailwindcss/vite";
 export default defineNuxtConfig({
   devtools: { enabled: false },
   ssr: false,
   target: "static",
+  css: ['~/assets/css/tailwind.css'],
   modules: [
-    "@nuxtjs/tailwindcss",
     "@vueuse/nuxt",
     '@nuxtjs/color-mode',
     '@nuxtjs/google-fonts',
@@ -12,6 +13,11 @@ export default defineNuxtConfig({
     '@nuxtjs/supabase',
     '@nuxt/icon'
   ],
+  vite: {
+    plugins: [
+      tailwindcss(),
+    ],
+  },
   gsap: {
     extraPlugins: {
       scrollTo: true,
