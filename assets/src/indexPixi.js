@@ -38,22 +38,29 @@ async function pixiCanvasInit(){
 
 async function CreateTitleText(){
   await loadFonts(['Libre Baskerville']);
-  const title = new Text({ 
-    text: "eitaar.dev", 
-    style: { 
-      fontFamily: 'Libre Baskerville', 
-      fontSize: `${((width.value > height.value ? height.value : width.value) / 100) * 10}px`, //Wtf is this 
-      fontWeight: 'bold', 
-      fill: `${colorMode.preference == 'dark' ? '#a6adbb' : '#1f2937'}`,
-      letterSpacing: -5
-    } 
+  return new Promise((resolve) => {
+    const checkFontLoaded = setInterval(() => {
+      if (document.fonts.check('1em Libre Baskerville')) {
+        clearInterval(checkFontLoaded);
+        const title = new Text({ 
+          text: "eitaar.dev", 
+          style: { 
+            fontFamily: 'Libre Baskerville', 
+            fontSize: `${((width.value > height.value ? height.value : width.value) / 100) * 10}px`, 
+            fontWeight: 'bold', 
+            fill: `${colorMode.preference == 'dark' ? '#a6adbb' : '#1f2937'}`,
+            letterSpacing: -5
+          } 
+        });
+        title.resolution = 2; //this somehow makes text not blurry
+        title.anchor.set(0.5);
+        title.x = (width.value - (width.value - document.documentElement.clientWidth)) / 2;
+        title.y = (height.value / 2) - navBarHeight.value.offsetHeight;
+        app.stage.addChild(title);
+        resolve(title);
+      }
+    }, 100);
   });
-  title.resolution = 2; //this somehow makes text not blurry
-  title.anchor.set(0.5);
-  title.x = (width.value - (width.value - document.documentElement.clientWidth)) / 2;
-  title.y = (height.value / 2)-navBarHeight.value.offsetHeight;
-  app.stage.addChild(title);
-  return title;
 }
 
 async function CreateGlitchFilter(title){
