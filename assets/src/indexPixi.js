@@ -8,8 +8,6 @@ import { useWindowSize, useEventListener, set } from '@vueuse/core';
 //initialize the variables
 const { width, height } = useWindowSize();
 const app = new Application();
-const lightBg = "#ffffff";
-const darkBg = "#1d232a";
 let colorMode;
 let navBarHeight;
 
@@ -38,22 +36,29 @@ async function pixiCanvasInit(){
 
 async function CreateTitleText(){
   await loadFonts(['Libre Baskerville']);
-  const title = new Text({ 
-    text: "eitaar.dev", 
-    style: { 
-      fontFamily: 'Libre Baskerville', 
-      fontSize: `${((width.value > height.value ? height.value : width.value) / 100) * 10}px`, //Wtf is this 
-      fontWeight: 'bold', 
-      fill: `${colorMode.preference == 'dark' ? '#a6adbb' : '#1f2937'}`,
-      letterSpacing: -5
-    } 
+  return new Promise((resolve) => {
+    const checkFontLoaded = setInterval(() => {
+      if (document.fonts.check('1em Libre Baskerville')) {
+        clearInterval(checkFontLoaded);
+        const title = new Text({ 
+          text: "eitaar.dev", 
+          style: { 
+            fontFamily: 'Libre Baskerville', 
+            fontSize: `${((width.value > height.value ? height.value : width.value) / 100) * 10}px`, 
+            fontWeight: 'bold', 
+            fill: `${colorMode.preference == 'night' ? '#c9cbd0' : '#1f2937'}`,
+            letterSpacing: -5
+          } 
+        });
+        title.resolution = 2; //this somehow makes text not blurry
+        title.anchor.set(0.5);
+        title.x = app.renderer.width/ 2;
+        title.y = ((app.renderer.height+navBarHeight.value.offsetHeight)/ 2)-navBarHeight.value.offsetHeight;
+        app.stage.addChild(title);
+        resolve(title);
+      }
+    }, 100);
   });
-  title.resolution = 2; //this somehow makes text not blurry
-  title.anchor.set(0.5);
-  title.x = (width.value - (width.value - document.documentElement.clientWidth)) / 2;
-  title.y = (height.value / 2)-navBarHeight.value.offsetHeight;
-  app.stage.addChild(title);
-  return title;
 }
 
 async function CreateGlitchFilter(title){
@@ -98,11 +103,11 @@ async function CreateGlitchFilter(title){
 async function reRenderPixi(title) {
   watch(() => colorMode.preference, (newVal) => {
     // Update color immediately
-    title.style.fill = `${newVal === 'dark' ? '#a6adbb' : '#1f2937'}`;
+    title.style.fill = `${newVal === 'night' ? '#c9cbd0' : '#1f2937'}`;
   });
   useEventListener("resize", () => {
     app.renderer.resize(width.value - (width.value - document.documentElement.clientWidth), height.value - navBarHeight.value.offsetHeight);
     title.x = app.renderer.width/ 2;
-    title.y = app.renderer.height/ 2;
+    title.y = ((app.renderer.height+navBarHeight.value.offsetHeight)/ 2)-navBarHeight.value.offsetHeight;
   });
 }
